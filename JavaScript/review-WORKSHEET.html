@@ -99,7 +99,7 @@ addTwoNumbers(3,7);</code></pre>
                 What function would you use to convert a string to a number that has a decimal in it (a 'float')?
             </p>
             <div class="answer">
-                Replace this text with the solution to the above question/problem.
+                ParseFloat
             </div>
 
             <b>Question 8</b>
@@ -179,7 +179,15 @@ console.log("Problem 3");
 // 		console.log(isEven(4));
 //		console.log(isEven(5));
 // (you should see true and false in the console)
-
+function isEven(number){
+    if(number % 2 == 0){
+        return true;
+    }else{
+        return false;
+    }
+}
+console.log(isEven(4));
+console.log(isEven(5));
 
 
 
