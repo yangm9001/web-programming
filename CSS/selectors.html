@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CSS Selectors</title>
+    </head>
+    <style>
+        
+        h1{
+            color:blue;
+            font-family: Helvetica;
+        }
+
+        .warning{
+            color:red;
+        }
+
+        #employee-list{
+            background-color: grey;
+        }
+
+        h2.promo{
+            color: yellow;
+        }
+
+        p.promo{
+            color: orange;
+        }
+        /*targeting paragraphs with class id of promo */
+        p .promo{
+            color: green;
+        }
+        /* element inside of paragraph element that have a class attribute to promo */
+
+        ul li{
+            color: aquamarine;
+        }
+
+        ol li{
+            color: blueviolet;
+        }
+
+        b, a, div.promo{
+            color: brown;
+        }
+        /* this is a group selector */
+        a:hover{
+            color: green;
+        }
+        /*This is a pseudo-selector */
+    </style>
+    <body>
+      <h1>CSS Selectors</h1>
+      <h3 class="warning">Danger!</h3>
+      <p class="warning">This is a warning!</p>
+      <ul id="employee-list">
+        <li>John</li>
+        <li>George</li>
+        <li>Chris</li>
+        <li>Sonny</li>
+      </ul> 
+      <h2 class="promo">This is a big promo</h2>
+      <h2>This is an H2</h2> 
+      <p class="promo">This is a promo</p>
+      <p>This is a <span class="promo">BIG</span> promo</p>
+      <b>This is bold</b>
+      <a href="#">This is an anchor</a>
+      <div class="promo">This is a promo div</div>
+    </body>
+</html>
