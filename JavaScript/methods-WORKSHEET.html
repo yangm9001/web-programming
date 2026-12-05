@@ -24,21 +24,21 @@
 	    How is a method different from a regular function in JavaScript?
 	</p>
 	<div class="answer">
-	    Replace this text with the solution to the above question/problem.
+	    Method is a function that is defined inside of an object and a regular function is defined on its own, not inside an object.
 	</div>
 	<h4>Question 2</h4>
 	<p class="question">
 	    Why would we want to add methods to an object?
 	</p>
 	<div class="answer">
-	    Replace this text with the solution to the above question/problem.
+	    Because you only have to type in the data once in method rather than passing the data everytime in a regular function.
 	</div>
 	<h4>Question 3</h4>
 	<p class="question">
 	    How can we access the property of an object from inside the body of a method of that object?
 	</p>
 	<div class="answer">
-	    Replace this text with the solution to the above question/problem.
+	    Use the "this" keyword and followed by the dot operator then the name of the property.
 	</div>
 
 	<h1>Coding Problems</h1>
@@ -68,7 +68,22 @@
 	The body of the print method can simply log the values of each property in the object.
 	Finally, invoke the print() method.
 	*/
+        const letter = {
+            toName: "Betty Johnson",
+            toAddress: "1224 Main Street",
+            fromName: "Charles Jones",
+            fromAddress: "212 N. Park Ave.",
+            message: "Hello Betty, Please call me when you can, Chuck",
+                    print(){
+            console.log(this.toName);
+            console.log(this.toAddress);
+            console.log(this.fromName);
+            console.log(this.fromAddress);
+            console.log(this.message);
+         }
+        };
 
+        letter.print();
 
 
 
@@ -83,7 +98,17 @@
 	Now invoke the deposit() method a few times (and pass in a value for the amount to deposit each time you invoke the method).
 	Finally, console log the 'balance' property
 	*/
+        const bankAccount = {
+            balance: 0,
+            deposit(amount){
+                this.balance += amount;
+            }
+        };
+        bankAccount.deposit(10);
+        bankAccount.deposit(20);
+        bankAccount.deposit(50);
 
+        console.log(bankAccount.balance);
 
 
 
@@ -94,6 +119,20 @@
 	Add at least one method, the method can simply log a simple message to the console that would describe what the method would do in a real program.
 	Make sure to invoke the method after you create the object.
 	*/
+        const bed = {
+            pillows: 3,
+            comforter: 1,
+            bedSheetColor: "grey",
+            size: 60 * 80,
+            capacity(){
+                console.log("This bed can hold up to " + this.pillows + " pillows");
+            }
+
+        };
+        bed.capacity();
+
+
+
 
 	</script>
 </main>
