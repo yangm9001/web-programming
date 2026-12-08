@@ -35,7 +35,7 @@
             <pre><code class="language-js">let grade = calculateLetterGrade(96);
 submitFinalGrade(grade);</code></pre>
             <div class="answer">
-                Replace this text with the solution to the above question/problem.
+                calculateLetterGrade returns a value because the result is stored in the variable grade.
             </div>
 
             <b>Question 2</b>
@@ -43,7 +43,7 @@ submitFinalGrade(grade);</code></pre>
                 Explain the difference between a <b>local variable</b> and a <b>global variable</b>.
             </p>
             <div class="answer">
-                Replace this text with the solution to the above question/problem.
+                Global variables are declard outside the curly braces and local variables are declared inside them.
             </div>
 
             <b>Question 3</b>
@@ -60,7 +60,7 @@ function calculateTaxes(wages){
 	return totalTaxes;
 }</code></pre>
             <div class="answer">
-                Replace this text with the solution to the above question/problem.
+                Local variables are totalStateTaxes, totalFederalTaxes, and totalTaxes. Global variables is stateTaxRate and federalTaxRate.
             </div>
 
             <b>Question 4</b>
@@ -75,7 +75,7 @@ function calculateTaxes(wages){
 alert("The sum is " + sum);
 addTwoNumbers(3,7);</code></pre>
             <div class="answer">
-                Replace this text with the solution to the above question/problem.
+                The program will crash because 'sum' lives inside the function and the 'alert' can't see it is outside.
             </div>
 
             <b>Question 5</b>
@@ -83,7 +83,7 @@ addTwoNumbers(3,7);</code></pre>
                 True or false - All user input defaults to being a string, even if the user enters a number.
             </p>
             <div class="answer">
-                Replace this text with the solution to the above question/problem.
+                True.
             </div>
 
             <b>Question 6</b>
@@ -91,7 +91,7 @@ addTwoNumbers(3,7);</code></pre>
                 What function would you use to convert a string to an integer number?
             </p>
             <div class="answer">
-                Replace this text with the solution to the above question/problem.
+                parseInt
             </div>
 
             <b>Question 7</b>
@@ -99,7 +99,7 @@ addTwoNumbers(3,7);</code></pre>
                 What function would you use to convert a string to a number that has a decimal in it (a 'float')?
             </p>
             <div class="answer">
-                ParseFloat
+                parseFloat
             </div>
 
             <b>Question 8</b>
@@ -111,7 +111,11 @@ if(firstName = "Bob"){
 	alert("Hello Bob! That's a common first name!");
 }</code></pre>
             <div class="answer">
-                Replace this text with the solution to the above question/problem.
+                A single = assigns instead of compares, so the alert shows no matter what the user typed in.
+                let firstName = prompt("Enter your first name");
+                if(firstName == "Bob"){
+                    alert("Hello Bob! That's a common first name!");
+                }
             </div>
             <b>Question 9</b>
             <p class="question">
@@ -124,7 +128,7 @@ x++;
 x *= 2;
 console.log(x);</code></pre>
             <div class="answer">
-                Replace this text with the solution to the above question/problem.
+                The answer is 20.
             </div>
 
             <b>Question 10</b>
@@ -132,7 +136,7 @@ console.log(x);</code></pre>
                 Explain the difference between <b>stepping over</b> and <b>stepping into</b> a line of code when using the debugger.
             </p>
             <div class="answer">
-                Replace this text with the solution to the above question/problem.
+                Stepping over will execute all of the lines of code in the function body and move to the next line down. 'Stepping into' will observe the code that runs inside of the body of the function.
             </div>
             <h1>Coding Problems</h1>
             <h3>Coding Problems - See the 'script' tag at the bottom of the page. You will have to write some JavaScript code in it.</h3>
@@ -155,7 +159,11 @@ const daysPerYear = 365;
 // After you declare the function, then invoke it like so:
 // 		console.log(convertToDays(7));
 //		(you should see 2555 in the console)
+function convertToDays(years){
+    return years * daysPerYear;
+}
 
+console.log(convertToDays(7));
 
 
 console.log("Problem 2");
@@ -164,7 +172,17 @@ console.log("Problem 2");
 //  If the user likes wine, then log "I recommend our cabernet".
 //  If the user does not like wine, then log "I recommend our tap beer"
 // If the user is under 21 then log "I recommend the chocolate milk".
-
+const age = Number(prompt("Please enter your age:"));
+if(age >= 21){
+    const likesWine = prompt("Do you like wine? (y/n)");
+    if(likesWine === "y"){
+        console.log("I recommend our cabernet");
+    }else{
+        console.log("I recommend our tap beer");
+    }
+}else{
+    console.log("I recommend the chocolate milk");
+}
 
 
 
@@ -205,7 +223,18 @@ console.log("Problem 4");
 // After you define the function (write the function), then invoke it like so: 
 // 		console.log(calculateGrossEarnings(10,41));
 // 		(you should see 415 in the console)
+function calculateGrossEarnings(hourlyRate, hoursWorked) {
+    if (hoursWorked <= 40) {
+        return hourlyRate * hoursWorked;
+    } else {
+        const regularPay = 40 * hourlyRate;
+        const overtimeHours = hoursWorked - 40;
+        const overtimePay = overtimeHours * hourlyRate * 1.5;
+        return regularPay + overtimePay;
+    }
+}
 
+console.log(calculateGrossEarnings(10, 41)); 
 
 
 
@@ -230,6 +259,15 @@ const medicareRate = 0.02;
 // When you are done writing the function, invoke/call it like so: console.log(calculateTotalDeductions(1500));
 // (you should see 420 in the console)
 
+function calculateTotalDeductions(earnings) {
+    const federalTax = earnings * federalTaxRate;
+    const stateTax = earnings * stateTaxRate;
+    const socialSecurity = earnings * socialSecurityRate;
+    const medicare = earnings * medicareRate;
+    return federalTax + stateTax + socialSecurity + medicare;
+}
+
+console.log(calculateTotalDeductions(1500));
 
 
 console.log("Problem 6");
@@ -243,6 +281,22 @@ console.log("Problem 6");
 // answer the first question correctly, then they should not be asked another question,
 // they should just see an alert that says 'You lose!'
 
+const answer1 = prompt("Question 1: What is 2 + 2?");
+if (answer1 === "4") {
+    const answer2 = prompt("Question 2: What is the capital of France?");
+    if (answer2 === "Paris") {
+        const answer3 = prompt("Question 3: What color do you get by mixing blue and yellow?");
+        if (answer3 === "green") {
+            alert("You win!");
+        } else {
+            alert("You lose!");
+        }
+    } else {
+        alert("You lose!");
+    }
+} else {
+    alert("You lose!");
+}
 
 
 
@@ -251,6 +305,13 @@ console.log("Problem 7");
 // Write a function named getAverage that takes 3 parameters (each one is a number) and returns the avg of the numbers.
 // After you declare/define the function, invoke it a few times and make sure that it is working properly.
 
+function getAverage(num1, num2, num3) {
+    return (num1 + num2 + num3) / 3;
+}
+
+console.log(getAverage(2, 4, 8));    
+console.log(getAverage(10, 15, 20)); 
+console.log(getAverage(1, 2, 4));    
 
 
 
@@ -264,7 +325,25 @@ console.log("Problem 8");
 // 60 - 69 should return "D"
 // A test score lower than 60 should return "F"
 // Test the function by calling/invoking it a few times (log each return value). Make sure to test all possible return letters.
+function calculateLetterGrade(score) {
+    if (score >= 90) {
+        return "A";
+    } else if (score >= 80) {
+        return "B";
+    } else if (score >= 70) {
+        return "C";
+    } else if (score >= 60) {
+        return "D";
+    } else {
+        return "F";
+    }
+}
 
+console.log(calculateLetterGrade(95)); // A
+console.log(calculateLetterGrade(85)); // B
+console.log(calculateLetterGrade(75)); // C
+console.log(calculateLetterGrade(65)); // D
+console.log(calculateLetterGrade(50)); // F
 
 
 
