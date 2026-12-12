@@ -23,28 +23,28 @@
             What is the term for items that are stored in an array?
         </p>
         <div class="answer">
-            Replace this text with the solution to the above question/problem.
+            Elements.
         </div>
         <h4>Question 2</h4>
         <p class="question">
             The position number of an item in an array is called what?
         </p>
         <div class="answer">
-            Replace this text with the solution to the above question/problem.
+            Index.
         </div>
         <h4>Question 3</h4>
         <p class="question">
             What is the index of the first value/element in an array?
         </p>
         <div class="answer">
-            Replace this text with the solution to the above question/problem.
+            Zero (0).
         </div>
         <h4>Question 4</h4>
         <p class="question">
             True or False - The length of an array is always one greater than it's highest index.
         </p>
         <div class="answer">
-            Replace this text with the solution to the above question/problem.
+            True; the index of the first element is 0.
         </div>
 
 
@@ -76,7 +76,13 @@
 
 
         // Log the array (again)
-
+        
+        let movies = ["Insidious", "Insidious:Chapter 2", "Insidious:Chapter 3", "Insidious:The Last Key"];
+        console.log(movies[0]);
+        console.log(movies);
+        console.log(movies.length);
+        movies[movies.length] = "Star Wars";
+        console.log(movies);
 
         console.log("Problem 2");
         // Using a single statement, create an array of 'pizza' objects
@@ -103,7 +109,14 @@
         // You wouldn't need to create the 'firstPizza' variable with this approach
 
         // Finally, log the 'pizzas' variable.
-
+        let pizzas = [
+            {size: "large", crust: "thick", topping: "sausage"},
+            {size: "small", crust: "thin", topping: "pepperoni"},
+            {size: "medium", crust: "thin", topping: "mushrooms"}
+        ];
+        let firstPizza = pizzas[0];
+        firstPizza.topping = "onions";
+        console.log(pizzas);
        
         
         </script>

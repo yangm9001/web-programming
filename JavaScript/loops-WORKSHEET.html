@@ -27,35 +27,35 @@
 	        What is the difference between a while loop and a for loop?
 	    </p>
 	    <div class="answer">
-	        Replace this text with the solution to the above question/problem.
+	        A while loop executes a certain block of code as long as an expression evaluates to true and a for loop have three parts; initializes the variables, the condition is true that will keep on iterating, and last one is a statement that gets executed after every iteration.
 	    </div>
 	    <h4>Question 2</h4>
 	    <p class="question">
 	        What is an <b>iteration</b>?
 	    </p>
 	    <div class="answer">
-	        Replace this text with the solution to the above question/problem.
+	        An iteration is one repetition of the code inside a loop. The loop will repeat until the condition is false.
 	    </div>
 	    <h4>Question 3</h4>
 	    <p class="question">
 	        What is the meaning of the <b>current element</b> in a loop?
 	    </p>
 	    <div class="answer">
-	        Replace this text with the solution to the above question/problem.
+	        The current element is the value from the collection that is being processed during a loop iteration, inside the body of the loop.
 	    </div>
 	    <h4>Question 4</h4>
 	    <p class="question">
 	        What is a 'counter variable'?
 	    </p>
 	    <div class="answer">
-	        Replace this text with the solution to the above question/problem.
+	        A counter variable is a variable that keeps track of how many passes the loop has completed, and it increments each time the loop runs.
 	    </div>
 	    <h4>Question 5</h4>
 	    <p class="question">
 	        What does the <b>break;</b> statement do when used inside a loop?
 	    </p>
 	    <div class="answer">
-	        Replace this text with the solution to the above question/problem.
+	        To terminate a loop before it completes all of its iterations.
 	    </div>
 		
 		<h4>Question 6</h4>
@@ -70,7 +70,7 @@
 		}
 		</code></pre>
 		<div class="answer">
-	        Replace this text with the solution to the above question/problem.
+	        The code collects all the H4 elements on the page. Then a loop goes through them one at a time, and on each iteration it passes the current element's content to the console.
 	    </div>
 
 		<h1>Coding Problems</h1>
@@ -92,7 +92,10 @@
     	Inside the body of the loop, simply log x.
     	(the console should log 1,2,3,4, and 5 when you run this code).
     	*/
-
+        const number = [1,2,3,4,5];
+        for(x = 0; x < 5; x++){
+            console.log(number);
+        }
   	
 
 
@@ -109,7 +112,16 @@
     	After the loop, log the 'total' variable.
     	*/
     	const numbers = [2,4,2,6,5,8,2];
-    	
+        for(let x = 0; x < numbers.length; x++){
+            console.log(numbers);
+            }
+    	let total = 0;
+        for(let x = 0; x < total.length; x++){
+            total = total + numbers[x];
+        }
+        console.log(total);
+        const avg = total/numbers.length;
+        console.log(avg);
 
 
 
@@ -123,7 +135,13 @@
 		If so, then increment the numberOfTwos variable.
 		After the loop, console log the numberOfTwos variable
     	*/
-
+        let numberOfTwos = 0;
+        for(let x = 0; x < numbers.length; x++){
+            if(numbers[x] === 2){
+                numberOfTwos++;
+            }
+        }
+        console.log(numberOfTwos);
 
     	console.log("Problem 4");
 
@@ -135,8 +153,11 @@
     	//4. Inside the body of the loop, use the prompt() function to ask the user to 'Guess the random number' and assign the return value to the numberEntered variable. 
     	//5. After the loop, alert this message: "You guessed the number!"
 		// NOTE: there are lots of ways we could tweak this code, for example we could give the user 3 guesses (we can discuss this in class)
-
-
+        let numberEntered;
+        while(randomNumber !== numberEntered){
+            numberEntered = number(prompt("Guess the random number"));
+        }
+        alert("You guessed the number!");
 		
     	
     	</script>
